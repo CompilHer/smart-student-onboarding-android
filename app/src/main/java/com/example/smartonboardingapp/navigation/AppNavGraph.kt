@@ -2,10 +2,13 @@ package com.example.smartonboardingapp.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.compose.*
+import com.example.smartonboardingapp.ui.auth.LoginScreen
+import com.example.smartonboardingapp.ui.auth.SignupScreen
 import com.example.smartonboardingapp.ui.screens.*
 
 @Composable
 fun AppNavGraph() {
+
     val navController = rememberNavController()
 
     NavHost(
@@ -14,7 +17,25 @@ fun AppNavGraph() {
     ) {
 
         composable("login") {
-            LoginScreen(navController)
+            LoginScreen(
+                onLoginClick = {
+                    navController.navigate("dashboard")
+                },
+                onSignupClick = {
+                    navController.navigate("signup")
+                }
+            )
+        }
+
+        composable("signup") {
+            SignupScreen(
+                onSignupSubmit = {
+                    navController.navigate("dashboard")
+                },
+                onLoginClick = {
+                    navController.popBackStack()
+                }
+            )
         }
 
         composable("dashboard") {
